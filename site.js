@@ -13,22 +13,14 @@ const SITE = {
   // Turns on the "Join the group" button up top.
   group: "https://www.roblox.com/communities/267313298/lua-State",
 
-  // One game gets the whole section to itself, with its features.
-  // Add a second (newest first) and the section becomes a list to pick from.
+  // Each game is a card in the grid, newest first. Copy a { ... }, block to add one.
+  // Empty spots in a row fill up with studs on their own.
   games: [
     {
       name: "3D Printing Tycoon",
       genre: "Tycoon",
       status: "Out now",
       text: "Turn your garage into a 3D printing business. Customers email you their orders. Load the right color, watch it print layer by layer, then send it off with your delivery drone to get paid.",
-      features: [
-        "Print anything from a simple cube to a dragon or a battle mech",
-        "Unlock printers, each faster than the last",
-        "Hire workers to take orders, run your printers and ship for you",
-        "Advertise your shop, from flyers to a TV commercial",
-        "Rebirth for permanent boosts, better printers and more workstations",
-        "Free prize wheel spins, daily rewards and leaderboards"
-      ],
       image: "https://tr.rbxcdn.com/180DAY-770eb755c247473c4a675e6711d5a398/768/432/Image/Png/noFilter",
       play: "https://www.roblox.com/games/77069469429799/3D-Printing-Tycoon",
       trailer: ""     // YouTube link

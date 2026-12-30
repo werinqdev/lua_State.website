@@ -25,84 +25,38 @@ function cover(item, i) {
 
 /* ------------------------------------------------ games */
 
-const stack = $('#stack');
-const solo = SITE.games.length === 1;
+const grid = $('#grid'), count = SITE.games.length;
 
-const buttons = g => {
+const card = (g, i) => {
   const play = link(g.play), trailer = link(g.trailer);
-  const html =
-    (trailer ? `<a class="btn line" href="${trailer}" target="_blank" rel="noopener">Trailer</a>` : '') +
-    (play ? `<a class="btn" href="${play}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)} on Roblox">Play</a>` : '');
-  return html && `<div class="actions">${html}</div>`;
-};
-const meta = g => `<p class="meta">${[g.genre, g.status].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(' ')}</p>`;
-
-if (solo) {
-  /* one game: it gets the whole section */
-  const g = SITE.games[0], play = link(g.play);
-  $('#games').classList.add('solo');
-  stack.innerHTML = `<article>
-    <h3>${esc(g.name)}<span class="star" aria-hidden="true">*</span></h3>
-    <div class="show">${cover(g, 0)}<div class="info">${meta(g)}<p>${esc(g.text)}</p>${buttons(g)}</div></div>
-    ${g.features?.length ? `<ul class="points">${g.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-  </article>`;
-  if (play) Object.assign($('#cta'), { href: g.play, target: '_blank', rel: 'noopener', textContent: `Play ${g.name}` });
-} else {
-  /* several games: a stack to pick from */
-  stack.innerHTML = SITE.games.map((g, i) => `<article class="game">
-    <h3><button type="button" aria-controls="game-${i}"><i aria-hidden="true">-${i + 1}</i><span>${esc(g.name)}</span></button></h3>
-    <div class="panel" id="game-${i}">${cover(g, i)}
-      <div class="info"><div>${meta(g)}<p>${esc(g.text)}</p></div>${buttons(g)}</div>
+  const buttons =
+    (play ? `<a class="btn play" href="${play}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)} on Roblox">Play</a>` : '') +
+    (trailer ? `<a class="btn line" href="${trailer}" target="_blank" rel="noopener">Trailer</a>` : '');
+  return `<article class="card">
+    ${cover(g, i)}
+    <div class="info">
+      <h3>${esc(g.name)}<span class="star" aria-hidden="true">*</span></h3>
+      <p class="meta">${[g.genre, g.status].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(' ')}</p>
+      <p>${esc(g.text)}</p>
+      ${buttons && `<div class="actions">${buttons}</div>`}
     </div>
-  </article>`).join('') + '<svg class="ptr" aria-hidden="true"><use href="#a"/></svg>';
-}
+  </article>`;
+};
+
+/* empty studded slots finish the last row: "three" on wide screens, "two" on medium ones */
+const slots = [0, 1].map(i => {
+  const on = [i < (3 - count % 3) % 3 && 'three', i < count % 2 && 'two'].filter(Boolean);
+  return on.length ? `<div class="slot ${on.join(' ')}" aria-hidden="true"></div>` : '';
+});
+
+grid.innerHTML = SITE.games.map(card).join('') + slots.join('');
+if (!count) $('#games').hidden = true;
 
 /* a picture that won't load falls back to a cover cut from the logo */
-stack.querySelectorAll('.cover img').forEach((img, i) => {
+grid.querySelectorAll('.cover img').forEach((img, i) => {
   const swap = () => { img.parentNode.outerHTML = cover({}, i); };
   if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
 });
-
-if (!solo) {
-  const games = [...stack.querySelectorAll('.game')];
-  const ptr = stack.querySelector('.ptr');
-  let on = 0, turns = 0;
-
-  // Park the asterisk where the logo has it: up and to the right of the name.
-  const park = () => {
-    if (!games.length) { ptr.remove(); return; }
-    const range = document.createRange();
-    range.selectNodeContents(games[on].querySelector('h3 span'));
-    const lines = range.getClientRects(), box = stack.getBoundingClientRect();
-    const end = lines[lines.length - 1];
-    if (!end) return;
-    ptr.style.transform = `translate(${end.right - box.left + 5}px, ${end.top - box.top + 1}px) rotate(${turns * 180}deg)`;
-  };
-  const select = i => {
-    if (i !== on) turns++;
-    on = i;
-    games.forEach((g, n) => {
-      g.classList.toggle('on', n === i);
-      g.querySelector('button').setAttribute('aria-expanded', n === i);
-    });
-    park();
-  };
-  games.forEach((g, i) => {
-    const b = g.querySelector('button');
-    b.addEventListener('click', () => select(i));
-    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') select(i); });
-    b.addEventListener('focus', () => select(i));
-    b.addEventListener('keydown', e => {
-      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      games[(i + step + games.length) % games.length].querySelector('button').focus();
-    });
-  });
-  if (games.length) select(0); else $('#games').hidden = true;
-  addEventListener('resize', park);
-  document.fonts?.ready.then(park);
-}
 
 /* ------------------------------------------------ links */
 
