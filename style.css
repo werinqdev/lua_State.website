@@ -116,12 +116,23 @@ section { padding: clamp(72px, 10vw, 150px) var(--gutter); }
 .points li { border-top: 2px solid #3d3d3d; padding-top: 16px; font-size: 1.125rem; font-weight: 500; letter-spacing: -.015em; line-height: 1.4; max-width: 34em; text-wrap: balance; }
 
 /* ---------- The name ---------- */
-.name { background: var(--ink); color: var(--ground); position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(28px, 5vw, 80px); --w: min(36vw, 580px); min-height: calc(var(--w) * 1.303 + clamp(40px, 5vw, 80px)); align-items: center; }
+.name { background: var(--ink); color: var(--ground); position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(28px, 5vw, 80px); --w: min(36vw, 580px); min-height: calc(var(--w) * 1.303 + clamp(40px, 5vw, 80px)); align-items: center; padding-block: clamp(56px, 6vw, 96px); }
 /* the big mark stands on the edge of the next section */
 .name .big { position: absolute; left: var(--gutter); bottom: -2px; width: var(--w); height: calc(var(--w) * 1.303); }
-.name > div { grid-column: 2; }
+.name > div { grid-column: 2; container-type: inline-size; }
 .name p { font-size: clamp(1.2rem, 1.9vw, 1.65rem); line-height: 1.42; letter-spacing: -.02em; max-width: 34em; margin-top: 1.1em; }
 .name :focus-visible { outline-color: var(--ground); }
+.name pre {
+  margin-top: clamp(28px, 3vw, 44px); padding: clamp(18px, 2vw, 30px); overflow-x: auto; scrollbar-width: thin; scrollbar-color: #5a5a5a transparent;
+  background: var(--ground); color: var(--ink);
+  font: 500 clamp(.8125rem, 2.55cqw, 1.15rem)/1.65 "Geist Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+.name code { font: inherit; }
+.name code i { font-style: normal; color: var(--quiet); }
+.name code b { font-weight: inherit; color: var(--green); }
+.name code a { color: var(--green); text-underline-offset: 4px; }
+.name code a:hover { background: var(--green); color: var(--ground); }
+.name code a:focus-visible { outline-color: var(--green); }
 
 /* ---------- Find us ---------- */
 footer { background: var(--green); color: var(--ground); padding: clamp(64px, 8vw, 120px) var(--gutter) 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(28px, 5vw, 80px); }

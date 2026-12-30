@@ -15,7 +15,7 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -74,6 +74,13 @@
       <h2>Why lua_State*?</h2>
       <p>Every Roblox script runs on a version of Lua. Inside Lua, a <b>lua_State</b> is where a running script lives: its variables, its functions, whatever it does next.</p>
       <p>The asterisk makes it a pointer. So <b>lua_State*</b> is how you get hold of a whole running game with one small thing.</p>
+      <pre tabindex="0" aria-label="Code snippet"><code><i>int</i> printing_tycoon_3d(lua_State<b>*</b> L){
+   lua_pushnumber(L, <a href="https://www.roblox.com/games/77069469429799/3D-Printing-Tycoon" target="_blank" rel="noopener" aria-label="77069469429799, play 3D Printing Tycoon on Roblox">77069469429799</a>);
+   <i>return</i> 1;
+}
+
+lua_State<b>*</b> L = luaL_newstate();
+lua_register(L, "printing_tycoon_3d", printing_tycoon_3d);</code></pre>
     </div>
   </section>
 </main>
