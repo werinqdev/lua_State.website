@@ -6,6 +6,13 @@
    Leave image empty and the site draws a cover from your logo instead.
 
    Any line you don't need can stay empty ("") and it won't show.
+
+   The team has its own file, team.json. Each person is a { ... } block:
+     name   shows under the picture. A block with no name is skipped.
+     role   what they do, like "Scripter"
+     image  a square picture, like "images/team/someone.png"
+     url    where a click goes, like their Roblox profile
+   Put a comma between blocks, but not after the last one.
 ------------------------------------------------------------------- */
 
 const SITE = {

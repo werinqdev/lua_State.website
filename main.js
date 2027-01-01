@@ -1,4 +1,4 @@
-/* Page logic. Your games and links live in site.js, not here. */
+/* Page logic. Your games and links live in site.js and your team in team.json, not here. */
 'use strict';
 
 const $ = s => document.querySelector(s);
@@ -57,6 +57,46 @@ grid.querySelectorAll('.cover img').forEach((img, i) => {
   const swap = () => { img.parentNode.outerHTML = cover({}, i); };
   if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
 });
+
+/* ------------------------------------------------ team */
+
+/* no picture: one piece of the logo each, so the first four people spell it out */
+const PIECES = [
+  ['l', 24, -40, 80, 125.5, '#00ff38', '#1f1f1f'],
+  ['s', 8, 12, 84, 110, '#ffffff', '#1f1f1f'],
+  ['u', -14, 62, 96, 19, '#2d2d2d', '#ffffff'],
+  ['a', 22, -18, 96, 97, '#161616', '#00ff38']
+];
+
+const piece = i => {
+  const [id, x, y, w, h, bg, ink] = PIECES[i % PIECES.length];
+  return `<svg viewBox="0 0 100 100" style="background:${bg}" aria-hidden="true"><use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${ink}"/></svg>`;
+};
+
+const person = (m, i) => {
+  const url = link(m.url), name = esc(m.name);
+  return `<li class="person">
+    <div class="face">${m.image ? `<img src="${esc(m.image)}" alt="">` : piece(i)}</div>
+    <h3>${url ? `<a href="${url}" target="_blank" rel="noopener">${name}</a>` : name}</h3>
+    ${m.role ? `<p>${esc(m.role)}</p>` : ''}
+  </li>`;
+};
+
+fetch('team.json', { cache: 'no-cache' }).then(r => {
+  if (!r.ok) throw new Error(`the server answered ${r.status}`);
+  return r.json();
+}).then(list => {
+  const team = list.filter(m => m.name);
+  if (!team.length) return;
+  /* three studded spots at the end; the CSS keeps only those that finish the last row */
+  $('#people').innerHTML = team.map(person).join('') + '<li class="slot" aria-hidden="true"></li>'.repeat(3);
+  $('#people').querySelectorAll('.person').forEach((li, i) => {
+    const img = li.querySelector('img');
+    if (img) img.addEventListener('error', () => { img.outerHTML = piece(i); });
+  });
+  $('#team').hidden = $('#team-link').hidden = false;
+  if (location.hash === '#team') $('#team').scrollIntoView();
+}).catch(e => console.error('The team section is hidden because team.json could not be read:', e.message));
 
 /* ------------------------------------------------ links */
 

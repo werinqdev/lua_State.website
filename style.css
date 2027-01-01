@@ -121,6 +121,19 @@ section { padding: clamp(72px, 10vw, 150px) var(--gutter); }
 .name code a:hover { background: var(--green); color: var(--ground); }
 .name code a:focus-visible { outline-color: var(--green); }
 
+/* ---------- Team ---------- */
+.people { --cols: 4; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 1.8vw, 28px); margin-top: clamp(28px, 4vw, 60px); }
+.person { position: relative; }
+.face { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--raised); }
+.face > * { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); will-change: transform; } /* own layer: no thin line of background at the edges */
+.person:hover .face > * { transform: scale(1.04); }
+.person h3 { font-size: clamp(1.3rem, 1.8vw, 1.75rem); line-height: 1.1; margin-top: 16px; overflow-wrap: anywhere; }
+.person h3 a { text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.person h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole tile is the link */
+.person:hover h3 a { text-decoration: underline; text-decoration-color: var(--green); }
+.person p { color: var(--quiet); margin-top: 6px; }
+.team .people .slot { display: block; aspect-ratio: 1; align-self: start; }
+
 /* ---------- Find us ---------- */
 footer { background: var(--green); color: var(--ground); padding: clamp(64px, 8vw, 120px) var(--gutter) 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(28px, 5vw, 80px); }
 footer ::selection { background: var(--ground); color: var(--green); }
@@ -136,6 +149,18 @@ footer li a:hover { background: var(--ground); color: var(--green); padding-inli
 .word span { color: var(--ink); }
 
 /* ---------- Small screens ---------- */
+/* team: a studded spot that would start a new row goes, and so do the ones after it */
+@media (min-width: 1081px) {
+  .team .people .slot:nth-child(4n+1), .team .people .slot:nth-child(4n+1) ~ .slot { display: none; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  .people { --cols: 3; }
+  .team .people .slot:nth-child(3n+1), .team .people .slot:nth-child(3n+1) ~ .slot { display: none; }
+}
+@media (max-width: 640px) {
+  .people { --cols: 2; }
+  .team .people .slot:nth-child(2n+1), .team .people .slot:nth-child(2n+1) ~ .slot { display: none; }
+}
 @media (max-width: 1080px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slot.three { display: none; }
@@ -159,6 +184,10 @@ footer li a:hover { background: var(--ground); color: var(--green); padding-inli
 @media (max-width: 480px) {
   .home svg { width: 32px; height: 42px; }
   nav a { font-size: .95rem; }
+}
+@media (max-width: 350px) {
+  nav { gap: 9px; }
+  nav a { font-size: .85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
